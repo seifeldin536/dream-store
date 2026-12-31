@@ -26,12 +26,93 @@
       color: var(--text);
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       line-height: 1.6;
-      padding: 32px 16px;
+      padding: 16px 16px 32px;
+      overflow-x: hidden;
     }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Sticky Swipeable Tabs Bar */
+    .tabs-wrapper {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      margin-bottom: 20px;
+      background: rgba(23, 29, 43, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      padding: 2px;
+      cursor: grab;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .tabs-scroll:active {
+      cursor: grabbing;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b0e14;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+      transform: scale(1.03);
     }
 
     /* Top Banner */
@@ -40,9 +121,10 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       min-height: 260px;
       background: #0b0e14;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .banner > img {
@@ -51,6 +133,11 @@
       object-fit: cover;
       display: block;
       filter: brightness(0.6);
+      transition: transform 0.8s ease;
+    }
+
+    .banner:hover > img {
+      transform: scale(1.04);
     }
 
     .banner-overlay {
@@ -95,6 +182,7 @@
       font-size: 1.05rem;
     }
 
+    /* Products Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -108,12 +196,22 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+
+    .card.hidden {
+      display: none;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .card img {
@@ -124,6 +222,11 @@
       display: block;
       background: #0b0e14;
       cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.03);
     }
 
     .card-body {
@@ -178,7 +281,6 @@
       unicode-bidi: isolate;
     }
 
-    /* تنسيق السعر */
     .price-box {
       margin-top: 18px;
       padding-top: 12px;
@@ -190,7 +292,7 @@
       direction: rtl;
     }
 
-    /* قسم التواصل والعنوان */
+    /* Contact Section */
     .contact-section {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -199,6 +301,7 @@
       margin-top: 40px;
       text-align: center;
       direction: rtl;
+      animation: fadeUp 0.6s ease 0.2s backwards;
     }
 
     .contact-section h2 {
@@ -222,17 +325,18 @@
 
     .btn-contact {
       display: inline-block;
-      padding: 11px 22px;
+      padding: 11px 26px;
       border-radius: 10px;
       color: #ffffff;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-contact:hover {
       transform: translateY(-2px);
-      opacity: 0.92;
+      opacity: 0.94;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
     }
 
     .btn-contact.whatsapp {
@@ -243,7 +347,7 @@
       background: #1877f2;
     }
 
-    /* نافذة تكبير الصور */
+    /* Image Modal */
     .image-modal {
       display: none;
       position: fixed;
@@ -253,6 +357,7 @@
       justify-content: center;
       align-items: center;
       padding: 24px;
+      animation: fadeIn 0.25s ease;
     }
 
     .image-modal.open {
@@ -266,6 +371,7 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #0b0e14;
+      animation: fadeUp 0.3s ease;
     }
 
     .close-modal {
@@ -293,6 +399,16 @@
 </head>
 <body>
   <div class="container">
+    <!-- Sticky Swipeable Tabs -->
+    <nav class="tabs-wrapper" aria-label="أقسام الموقع">
+      <div class="tabs-scroll" id="tabsScroll">
+        <button type="button" class="tab-btn active" data-filter="all">All Laptops</button>
+        <button type="button" class="tab-btn" data-filter="lenovo">Lenovo</button>
+        <button type="button" class="tab-btn" data-filter="dell">Dell</button>
+        <button type="button" class="tab-btn" data-action="contact">Contact</button>
+      </div>
+    </nav>
+
     <header class="banner">
       <img src="images/banner.jpeg" alt="Dream Store Banner" />
       <div class="banner-overlay">
@@ -302,9 +418,9 @@
       </div>
     </header>
 
-    <main class="grid">
+    <main class="grid" id="productsGrid">
       <!-- Card 1 -->
-      <article class="card">
+      <article class="card" data-brand="lenovo">
         <img src="images/thinkpad.jpeg" alt="Lenovo ThinkPad L390" />
         <div class="card-body">
           <h2 class="card-title">Lenovo ThinkPad L390</h2>
@@ -319,7 +435,7 @@
       </article>
 
       <!-- Card 2 -->
-      <article class="card">
+      <article class="card" data-brand="dell">
         <img src="images/dellp.jpeg" alt="Dell Precision 5520 Workstation" />
         <div class="card-body">
           <h2 class="card-title">Dell Precision 5520 Workstation</h2>
@@ -332,7 +448,7 @@
       </article>
 
       <!-- Card 3 -->
-      <article class="card">
+      <article class="card" data-brand="lenovo">
         <img src="images/lenovo.jpeg" alt="Lenovo LoQ 83GX" />
         <div class="card-body">
           <h2 class="card-title">Lenovo LoQ 83GX</h2>
@@ -346,7 +462,7 @@
       </article>
     </main>
 
-    <section class="contact-section" aria-label="التواصل والعنوان">
+    <section class="contact-section" id="contactSection" aria-label="التواصل والعنوان">
       <h2>للحجز والاستفسار</h2>
       <p class="address">العنوان: مول الأميرة، الدور الثاني، شارع العريش متفرع من شارع الهرم، الجيزة</p>
       <div class="contact-buttons">
@@ -370,6 +486,39 @@
   </div>
 
   <script>
+    // Swipeable Tabs Logic
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+    const contactSection = document.getElementById("contactSection");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.action === "contact") {
+          contactSection.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card, index) => {
+          const match = filter === "all" || card.dataset.brand === filter;
+          if (match) {
+            card.classList.remove("hidden");
+            // إعادة تشغيل الأنيميشن بسلاسة عند الفلترة
+            card.style.animation = "none";
+            card.offsetHeight; // trigger reflow
+            card.style.animation = `fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.08}s backwards`;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // Image Modal Logic
     const modal = document.getElementById("imageModal");
     const modalImg = document.getElementById("modalImg");
     const closeBtn = document.querySelector(".close-modal");
@@ -388,17 +537,11 @@
     }
 
     closeBtn.addEventListener("click", closeModal);
-
     modal.addEventListener("click", (event) => {
-      if (event.target === modal) {
-        closeModal();
-      }
+      if (event.target === modal) closeModal();
     });
-
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modal.classList.contains("open")) {
-        closeModal();
-      }
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
     });
   </script>
 </body>
