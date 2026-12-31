@@ -84,11 +84,21 @@ dl div{border-radius:99px;text-align:center}
 header{border-radius:32px;border:1px solid #00f0ff88;padding:28px 16px}
 header .btn{clip-path:none;border-radius:99px;padding:12px 32px}
 header .btn:focus-visible{outline-offset:3px}
+.ny{margin:0 0 16px;padding:14px 14px 24px;text-align:center;border-radius:28px;border:1px solid #dff6ff;background:linear-gradient(135deg,#e0f7ff55,#7dd3fc22 45%,#ffffff33);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 28px #e0f7ffaa,0 0 24px #7dd3fc77;position:relative;font-size:1.25rem;font-weight:800;text-shadow:0 0 12px #38bdf8}
+.ny::after{content:"";position:absolute;top:100%;left:28px;right:28px;height:18px;background:#dff6ffcc;clip-path:polygon(0 0,100% 0,96% 70%,92% 0,83% 0,80% 100%,76% 0,64% 0,61% 55%,57% 0,45% 0,42% 90%,38% 0,26% 0,23% 60%,19% 0,9% 0,5% 100%,2% 0)}
+.ny b{display:block;direction:ltr;font:900 clamp(1.3rem,6vw,2.2rem) Orbitron,sans-serif}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.offer{display:block;margin:6px 0 16px;padding:12px 20px;border-radius:99px;text-align:center;text-decoration:none;color:#fff;font-weight:800;font-size:1.1rem;background:linear-gradient(90deg,#a855f7aa,#00f0ff66,#ff2bd688);border:1px solid #ffffff66;box-shadow:0 0 22px #00f0ff66;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 30px #ff2bd6aa}}
+@media (prefers-reduced-motion:reduce){.offer{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
+<div class="ny"><b>❄ Happy New Year 2027 ❄</b>كل سنة وأنتم طيبين من Dream Store</div>
+<a class="offer" href="#products">🔥 يوجد أحدث العروض على أجهزة اللابتوب</a>
 <header>
   <div>
     <img class="logo" src="images/logo.png" alt="شعار Dream Store">
@@ -208,6 +218,26 @@ tabs.forEach(b=>b.onclick=()=>{
 });
 toContact.onclick=()=>contact.scrollIntoView();
 [...cards,...document.querySelectorAll('.contact')].forEach(c=>c.insertAdjacentHTML('beforeend','<svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="6,5 7.12,3.83 8.5,2.81 10.12,1.95 12,1.25 14.12,0.7 16.5,0.31 19.12,0.08 22,0 32,0 32.97,0.04 33.88,0.16 34.72,0.35 35.5,0.62 36.22,0.98 36.88,1.41 37.47,1.91 38,2.5 62,2.5 62.53,1.91 63.12,1.41 63.78,0.98 64.5,0.62 65.28,0.35 66.12,0.16 67.03,0.04 68,0 78,0 80.88,0.08 83.5,0.31 85.88,0.7 88,1.25 89.88,1.95 91.5,2.81 92.88,3.83 94,5 95.41,6.64 96.62,9.06 97.66,12.27 98.5,16.25 99.16,21.02 99.62,26.56 99.91,32.89 100,40 100,90 99.78,92.34 99.12,94.38 98.03,96.09 96.5,97.5 94.53,98.59 92.12,99.38 89.28,99.84 86,100 83.56,99.89 81.25,99.56 79.06,99.02 77,98.25 75.06,97.27 73.25,96.06 71.56,94.64 70,93 68.97,92.06 67.88,91.25 66.72,90.56 65.5,90 64.22,89.56 62.88,89.25 61.47,89.06 60,89 40,89 38.53,89.06 37.12,89.25 35.78,89.56 34.5,90 33.28,90.56 32.12,91.25 31.03,92.06 30,93 28.44,94.64 26.75,96.06 24.94,97.27 23,98.25 20.94,99.02 18.75,99.56 16.44,99.89 14,100 10.72,99.84 7.88,99.38 5.47,98.59 3.5,97.5 1.97,96.09 0.88,94.38 0.22,92.34 0,90 0,40 0.09,32.89 0.38,26.56 0.84,21.02 1.5,16.25 2.34,12.27 3.38,9.06 4.59,6.64 6,5" vector-effect="non-scaling-stroke"/></svg>'));
+const sky=document.getElementById('snow'),ctx=sky.getContext('2d');
+let flakes=[],last=0;
+function size(){
+  sky.width=innerWidth;sky.height=innerHeight;
+  flakes=Array.from({length:Math.max(40,Math.min(100,innerWidth/11|0))},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:i%8?1+Math.random()*2:7+Math.random()*3,v:35+Math.random()*50,o:Math.random()*7}));
+}
+function fall(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  ctx.clearRect(0,0,sky.width,sky.height);
+  ctx.fillStyle='#fff';ctx.shadowColor='#7dd3fc';ctx.shadowBlur=6;
+  flakes.forEach(f=>{
+    f.y+=f.v*dt;
+    if(f.y>sky.height+15){f.y=-15;f.x=Math.random()*sky.width;}
+    const x=f.x+Math.sin(t/800+f.o)*18;
+    if(f.r>6){ctx.font=f.r*2+'px sans-serif';ctx.fillText('❄',x,f.y);}
+    else{ctx.beginPath();ctx.arc(x,f.y,f.r,0,7);ctx.fill();}
+  });
+  requestAnimationFrame(fall);
+}
+size();addEventListener('resize',size);requestAnimationFrame(fall);
 </script>
 </body>
 </html>
