@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Store — Laptops & Computers</title>
+  <style>
+    :root {
+      --bg: #0f131c;
+      --card-bg: #171d2b;
+      --border: #263147;
+      --accent: #38bdf8;
+      --text: #ffffff;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #0b0e14;
+    }
+
+    .card-body {
+      padding: 20px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .specs li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text);
+    }
+
+    .specs li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .rtl {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><span>DREAM</span> STORE</h1>
+      <p>Laptops &amp; Computers</p>
+    </header>
+
+    <main class="grid">
+      <!-- Card 1 -->
+      <article class="card">
+        <img src="images/thinkpad-l390.jpg" alt="Lenovo ThinkPad L390" />
+        <div class="card-body">
+          <h2 class="card-title">Lenovo ThinkPad L390</h2>
+          <ul class="specs">
+            <li><span class="label">Specs:</span> CPU Core i7 <span class="rtl">الجيل الثامن</span> • RAM 4GB • Storage <span class="rtl">هارد</span> 128GB SSD • Screen size 13.3 inch</li>
+            <li><span class="label">Condition &amp; Extras:</span> <span class="rtl">إمكانية زيادة الرامات والهارد حسب احتياجك</span></li>
+            <li><span class="rtl">بصمة إصبع</span></li>
+            <li>Bluetooth</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card">
+        <img src="images/precision-5520.jpg" alt="Dell Precision 5520 Workstation" />
+        <div class="card-body">
+          <h2 class="card-title">Dell Precision 5520 Workstation</h2>
+          <ul class="specs">
+            <li><span class="label">Specs:</span> CPU Core i7 <span class="rtl">الجيل السابع</span> HQ • RAM 16GB • 512GB SSD <span class="rtl">سرعة وأداء عالي</span> • Screen size 15.6 <span class="rtl">بوصة</span></li>
+            <li><span class="label">Condition &amp; Extras:</span> Intel + Nvidia Quadro M1200</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <img src="images/lenovo-loq.jpg" alt="Lenovo LoQ 83GX" />
+        <div class="card-body">
+          <h2 class="card-title">Lenovo LoQ 83GX</h2>
+          <ul class="specs">
+            <li><span class="label">Specs:</span> CPU Core i5 Gen 12 • RAM 8GB • Storage 512GB SSD <span class="rtl">سرعة وأداء عالي</span> • Screen size 15.6 inch</li>
+            <li><span class="label">Condition &amp; Extras:</span> <span class="rtl">كارت شاشة</span> Intel + Nvidia RTX 3050 6GB</li>
+            <li><span class="rtl">بطارية ممتازة</span></li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Dream Store. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
