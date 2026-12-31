@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dream Store — Laptops & Computers</title>
+  <title>Dream Store &mdash; Laptops & Computers</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <style>
     :root {
       --bg: #0f131c;
@@ -40,16 +41,16 @@
       overflow: hidden;
       border: 1px solid var(--border);
       margin-bottom: 36px;
-      min-height: 240px;
+      min-height: 260px;
       background: #0b0e14;
     }
 
-    .banner img {
+    .banner > img {
       width: 100%;
       height: 300px;
       object-fit: cover;
       display: block;
-      filter: brightness(0.65);
+      filter: brightness(0.6);
     }
 
     .banner-overlay {
@@ -63,9 +64,19 @@
       padding: 24px;
       background: linear-gradient(
         to top,
-        rgba(15, 19, 28, 0.88),
+        rgba(15, 19, 28, 0.9),
         rgba(15, 19, 28, 0.35)
       );
+    }
+
+    .site-logo {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
 
     .banner h1 {
@@ -80,7 +91,7 @@
 
     .banner p {
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 4px;
       font-size: 1.05rem;
     }
 
@@ -117,6 +128,8 @@
       padding: 20px;
       color: var(--text);
       flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-title {
@@ -136,6 +149,7 @@
       gap: 10px;
       font-size: 0.96rem;
       color: var(--text);
+      flex: 1;
     }
 
     .specs li {
@@ -162,6 +176,18 @@
       unicode-bidi: isolate;
     }
 
+    /* تنسيق السعر */
+    .price-box {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: rtl;
+    }
+
     footer {
       text-align: center;
       margin-top: 40px;
@@ -173,50 +199,54 @@
 <body>
   <div class="container">
     <header class="banner">
-      <img src="images/banner.jpg" alt="Dream Store Banner" />
+      <img src="images/banner.jpeg" alt="Dream Store Banner" />
       <div class="banner-overlay">
+        <img src="images/logo.png" alt="Dream Store Logo" class="site-logo" />
         <h1><span>DREAM</span> STORE</h1>
-        <p>Laptops &amp; Computers</p>
+        <p>Laptops & Computers</p>
       </div>
     </header>
 
     <main class="grid">
       <!-- Card 1 -->
       <article class="card">
-        <img src="images/thinkpad.jpg" alt="Lenovo ThinkPad L390" />
+        <img src="images/thinkpad.jpeg" alt="Lenovo ThinkPad L390" />
         <div class="card-body">
           <h2 class="card-title">Lenovo ThinkPad L390</h2>
           <ul class="specs">
             <li><span class="label">Specs:</span> CPU Core i7 <span class="rtl">الجيل الثامن</span> • RAM 4GB • Storage <span class="rtl">هارد</span> 128GB SSD • Screen size 13.3 inch</li>
-            <li><span class="label">Condition &amp; Extras:</span> <span class="rtl">إمكانية زيادة الرامات والهارد حسب احتياجك</span></li>
+            <li><span class="label">Condition & Extras:</span> <span class="rtl">إمكانية زيادة الرامات والهارد حسب احتياجك</span></li>
             <li><span class="rtl">بصمة إصبع</span></li>
             <li>Bluetooth</li>
           </ul>
+          <div class="price-box">7,000 جنيه</div>
         </div>
       </article>
 
       <!-- Card 2 -->
       <article class="card">
-        <img src="images/dellp.jpg" alt="Dell Precision 5520 Workstation" />
+        <img src="images/dellp.jpeg" alt="Dell Precision 5520 Workstation" />
         <div class="card-body">
           <h2 class="card-title">Dell Precision 5520 Workstation</h2>
           <ul class="specs">
             <li><span class="label">Specs:</span> CPU Core i7 <span class="rtl">الجيل السابع</span> HQ • RAM 16GB • 512GB SSD <span class="rtl">سرعة وأداء عالي</span> • Screen size 15.6 <span class="rtl">بوصة</span></li>
-            <li><span class="label">Condition &amp; Extras:</span> Intel + Nvidia Quadro M1200</li>
+            <li><span class="label">Condition & Extras:</span> Intel + Nvidia Quadro M1200</li>
           </ul>
+          <div class="price-box">16,500 جنيه</div>
         </div>
       </article>
 
       <!-- Card 3 -->
       <article class="card">
-        <img src="images/lenovo.jpg" alt="Lenovo LoQ 83GX" />
+        <img src="images/lenovo.jpeg" alt="Lenovo LoQ 83GX" />
         <div class="card-body">
           <h2 class="card-title">Lenovo LoQ 83GX</h2>
           <ul class="specs">
             <li><span class="label">Specs:</span> CPU Core i5 Gen 12 • RAM 8GB • Storage 512GB SSD <span class="rtl">سرعة وأداء عالي</span> • Screen size 15.6 inch</li>
-            <li><span class="label">Condition &amp; Extras:</span> <span class="rtl">كارت شاشة</span> Intel + Nvidia RTX 3050 6GB</li>
+            <li><span class="label">Condition & Extras:</span> <span class="rtl">كارت شاشة</span> Intel + Nvidia RTX 3050 6GB</li>
             <li><span class="rtl">بطارية ممتازة</span></li>
           </ul>
+          <div class="price-box">42,000 جنيه</div>
         </div>
       </article>
     </main>
