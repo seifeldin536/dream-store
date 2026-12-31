@@ -72,8 +72,41 @@ dialog::backdrop{background:#000c}
 .ripple{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rip .5s forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(2.5);opacity:0}}
 nav{background:hsl(var(--h) 20% 22%/.45);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff30}
+nav{border-radius:36px}
+nav button,nav button[aria-pressed=true]{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--muted);font-size:.85rem;border-radius:24px}
+nav button::before{display:grid;place-items:center;width:48px;height:48px;font-size:1.15rem;background:var(--sec);transition:transform .5s var(--ease),background .25s}
+nav button[aria-pressed=true]{color:var(--primary)}
+nav button[aria-pressed=true]::before{background:var(--primary);transform:scale(1.14);animation:pop .6s var(--ease)}
+nav button:active::before{transform:scale(.88)}
+nav button[data-f=all]::before{content:"🎮";clip-path:polygon(50.0% 0.0%,53.2% 0.7%,56.2% 2.6%,58.9% 5.1%,61.4% 7.5%,63.8% 9.2%,66.6% 10.0%,69.7% 10.0%,73.2% 9.7%,76.9% 9.7%,80.3% 10.5%,82.9% 12.5%,84.6% 15.4%,85.5% 18.9%,85.8% 22.5%,86.2% 25.8%,87.2% 28.5%,89.1% 30.7%,91.7% 32.7%,94.7% 34.8%,97.3% 37.3%,99.0% 40.3%,99.3% 43.5%,98.3% 46.8%,96.5% 50.0%,94.5% 52.9%,92.9% 55.6%,92.2% 58.4%,92.5% 61.4%,93.4% 64.7%,94.2% 68.3%,94.3% 71.9%,93.3% 75.0%,91.1% 77.5%,88.0% 79.1%,84.4% 80.2%,81.1% 81.1%,78.4% 82.4%,76.3% 84.3%,74.8% 87.0%,73.2% 90.3%,71.4% 93.4%,69.0% 95.9%,66.1% 97.3%,62.7% 97.3%,59.2% 96.3%,55.9% 94.8%,52.9% 93.5%,50.0% 93.0%,47.1% 93.5%,44.1% 94.8%,40.8% 96.3%,37.3% 97.3%,33.9% 97.3%,31.0% 95.9%,28.6% 93.4%,26.8% 90.3%,25.2% 87.0%,23.7% 84.3%,21.6% 82.4%,18.9% 81.1%,15.6% 80.2%,12.0% 79.1%,8.9% 77.5%,6.7% 75.0%,5.7% 71.9%,5.8% 68.3%,6.6% 64.7%,7.5% 61.4%,7.8% 58.4%,7.1% 55.6%,5.5% 52.9%,3.5% 50.0%,1.7% 46.8%,0.7% 43.5%,1.0% 40.3%,2.7% 37.3%,5.3% 34.8%,8.3% 32.7%,10.9% 30.7%,12.8% 28.5%,13.8% 25.8%,14.2% 22.5%,14.5% 18.9%,15.4% 15.4%,17.1% 12.5%,19.7% 10.5%,23.1% 9.7%,26.7% 9.7%,30.3% 10.0%,33.4% 10.0%,36.2% 9.2%,38.6% 7.5%,41.1% 5.1%,43.8% 2.6%,46.8% 0.7%)}
+nav button[data-f=lenovo]::before{content:"💻";clip-path:polygon(50.0% 0.0%,53.3% 0.4%,56.4% 1.6%,59.3% 3.4%,61.8% 5.8%,64.0% 8.6%,65.9% 11.7%,67.4% 14.8%,68.6% 17.7%,69.7% 20.5%,70.8% 22.9%,71.9% 25.0%,73.3% 26.7%,75.0% 28.1%,77.1% 29.2%,79.5% 30.3%,82.3% 31.4%,85.2% 32.6%,88.3% 34.1%,91.4% 36.0%,94.2% 38.2%,96.6% 40.7%,98.4% 43.6%,99.6% 46.7%,100.0% 50.0%,99.6% 53.3%,98.4% 56.4%,96.6% 59.3%,94.2% 61.8%,91.4% 64.0%,88.3% 65.9%,85.2% 67.4%,82.3% 68.6%,79.5% 69.7%,77.1% 70.8%,75.0% 71.9%,73.3% 73.3%,71.9% 75.0%,70.8% 77.1%,69.7% 79.5%,68.6% 82.3%,67.4% 85.2%,65.9% 88.3%,64.0% 91.4%,61.8% 94.2%,59.3% 96.6%,56.4% 98.4%,53.3% 99.6%,50.0% 100.0%,46.7% 99.6%,43.6% 98.4%,40.7% 96.6%,38.2% 94.2%,36.0% 91.4%,34.1% 88.3%,32.6% 85.2%,31.4% 82.3%,30.3% 79.5%,29.2% 77.1%,28.1% 75.0%,26.7% 73.3%,25.0% 71.9%,22.9% 70.8%,20.5% 69.7%,17.7% 68.6%,14.8% 67.4%,11.7% 65.9%,8.6% 64.0%,5.8% 61.8%,3.4% 59.3%,1.6% 56.4%,0.4% 53.3%,0.0% 50.0%,0.4% 46.7%,1.6% 43.6%,3.4% 40.7%,5.8% 38.2%,8.6% 36.0%,11.7% 34.1%,14.8% 32.6%,17.7% 31.4%,20.5% 30.3%,22.9% 29.2%,25.0% 28.1%,26.7% 26.7%,28.1% 25.0%,29.2% 22.9%,30.3% 20.5%,31.4% 17.7%,32.6% 14.8%,34.1% 11.7%,36.0% 8.6%,38.2% 5.8%,40.7% 3.4%,43.6% 1.6%,46.7% 0.4%)}
+nav button[data-f=dell]::before{content:"🖥️";clip-path:polygon(50.0% 0.0%,53.2% 1.0%,56.1% 3.6%,58.5% 7.3%,60.4% 11.1%,62.2% 14.1%,64.2% 15.8%,66.7% 16.0%,70.1% 15.1%,74.2% 13.8%,78.5% 12.9%,82.4% 13.1%,85.4% 14.6%,86.9% 17.6%,87.1% 21.5%,86.2% 25.8%,84.9% 29.9%,84.0% 33.3%,84.2% 35.8%,85.9% 37.8%,88.9% 39.6%,92.7% 41.5%,96.4% 43.9%,99.0% 46.8%,100.0% 50.0%,99.0% 53.2%,96.4% 56.1%,92.7% 58.5%,88.9% 60.4%,85.9% 62.2%,84.2% 64.2%,84.0% 66.7%,84.9% 70.1%,86.2% 74.2%,87.1% 78.5%,86.9% 82.4%,85.4% 85.4%,82.4% 86.9%,78.5% 87.1%,74.2% 86.2%,70.1% 84.9%,66.7% 84.0%,64.2% 84.2%,62.2% 85.9%,60.4% 88.9%,58.5% 92.7%,56.1% 96.4%,53.2% 99.0%,50.0% 100.0%,46.8% 99.0%,43.9% 96.4%,41.5% 92.7%,39.6% 88.9%,37.8% 85.9%,35.8% 84.2%,33.3% 84.0%,29.9% 84.9%,25.8% 86.2%,21.5% 87.1%,17.6% 86.9%,14.6% 85.4%,13.1% 82.4%,12.9% 78.5%,13.8% 74.2%,15.1% 70.1%,16.0% 66.7%,15.8% 64.2%,14.1% 62.2%,11.1% 60.4%,7.3% 58.5%,3.6% 56.1%,1.0% 53.2%,0.0% 50.0%,1.0% 46.8%,3.6% 43.9%,7.3% 41.5%,11.1% 39.6%,14.1% 37.8%,15.8% 35.8%,16.0% 33.3%,15.1% 29.9%,13.8% 25.8%,12.9% 21.5%,13.1% 17.6%,14.6% 14.6%,17.6% 13.1%,21.5% 12.9%,25.8% 13.8%,29.9% 15.1%,33.3% 16.0%,35.8% 15.8%,37.8% 14.1%,39.6% 11.1%,41.5% 7.3%,43.9% 3.6%,46.8% 1.0%)}
+nav button#toContact::before{content:"💬";clip-path:polygon(50.0% 0.0%,53.3% 0.4%,56.4% 1.5%,59.3% 3.1%,62.0% 5.3%,64.4% 7.7%,66.5% 10.2%,68.4% 12.6%,70.3% 14.8%,72.3% 16.7%,74.4% 18.2%,76.7% 19.5%,79.3% 20.7%,82.2% 21.8%,85.2% 23.0%,88.2% 24.5%,91.1% 26.2%,93.7% 28.4%,95.8% 31.0%,97.3% 33.9%,98.1% 37.1%,98.2% 40.4%,97.6% 43.7%,96.5% 47.0%,95.0% 50.0%,93.3% 52.8%,91.6% 55.5%,90.1% 58.0%,88.8% 60.4%,87.9% 62.9%,87.3% 65.5%,87.0% 68.2%,86.8% 71.2%,86.6% 74.5%,86.2% 77.8%,85.5% 81.1%,84.3% 84.3%,82.6% 87.2%,80.4% 89.6%,77.7% 91.5%,74.7% 92.7%,71.4% 93.3%,68.0% 93.3%,64.6% 92.9%,61.3% 92.2%,58.2% 91.4%,55.4% 90.7%,52.6% 90.2%,50.0% 90.0%,47.4% 90.2%,44.6% 90.7%,41.8% 91.4%,38.7% 92.2%,35.4% 92.9%,32.0% 93.3%,28.6% 93.3%,25.3% 92.7%,22.3% 91.5%,19.6% 89.6%,17.4% 87.2%,15.7% 84.3%,14.5% 81.1%,13.8% 77.8%,13.4% 74.5%,13.2% 71.3%,13.0% 68.2%,12.7% 65.5%,12.1% 62.9%,11.2% 60.4%,9.9% 58.0%,8.4% 55.5%,6.7% 52.8%,5.0% 50.0%,3.5% 47.0%,2.4% 43.7%,1.8% 40.4%,1.9% 37.1%,2.7% 33.9%,4.2% 31.0%,6.3% 28.4%,8.9% 26.2%,11.8% 24.5%,14.8% 23.0%,17.8% 21.8%,20.7% 20.7%,23.3% 19.5%,25.6% 18.2%,27.7% 16.7%,29.7% 14.8%,31.6% 12.6%,33.5% 10.2%,35.6% 7.7%,38.0% 5.3%,40.7% 3.1%,43.6% 1.5%,46.7% 0.4%)}
+@keyframes pop{50%{transform:scale(1.3) rotate(25deg)}}
+.logo{width:120px;height:120px;border:0;border-radius:0;clip-path:polygon(50.0% 0.0%,53.2% 1.0%,56.1% 3.4%,58.8% 6.0%,61.4% 7.5%,64.4% 7.5%,68.0% 6.6%,71.7% 5.9%,75.0% 6.7%,77.3% 9.2%,78.6% 12.7%,79.6% 16.3%,81.1% 18.9%,83.7% 20.4%,87.3% 21.4%,90.8% 22.7%,93.3% 25.0%,94.1% 28.3%,93.4% 32.0%,92.5% 35.6%,92.5% 38.6%,94.0% 41.2%,96.6% 43.9%,99.0% 46.8%,100.0% 50.0%,99.0% 53.2%,96.6% 56.1%,94.0% 58.8%,92.5% 61.4%,92.5% 64.4%,93.4% 68.0%,94.1% 71.7%,93.3% 75.0%,90.8% 77.3%,87.3% 78.6%,83.7% 79.6%,81.1% 81.1%,79.6% 83.7%,78.6% 87.3%,77.3% 90.8%,75.0% 93.3%,71.7% 94.1%,68.0% 93.4%,64.4% 92.5%,61.4% 92.5%,58.8% 94.0%,56.1% 96.6%,53.2% 99.0%,50.0% 100.0%,46.8% 99.0%,43.9% 96.6%,41.2% 94.0%,38.6% 92.5%,35.6% 92.5%,32.0% 93.4%,28.3% 94.1%,25.0% 93.3%,22.7% 90.8%,21.4% 87.3%,20.4% 83.7%,18.9% 81.1%,16.3% 79.6%,12.7% 78.6%,9.2% 77.3%,6.7% 75.0%,5.9% 71.7%,6.6% 68.0%,7.5% 64.4%,7.5% 61.4%,6.0% 58.8%,3.4% 56.1%,1.0% 53.2%,0.0% 50.0%,1.0% 46.8%,3.4% 43.9%,6.0% 41.2%,7.5% 38.6%,7.5% 35.6%,6.6% 32.0%,5.9% 28.3%,6.7% 25.0%,9.2% 22.7%,12.7% 21.4%,16.3% 20.4%,18.9% 18.9%,20.4% 16.3%,21.4% 12.7%,22.7% 9.2%,25.0% 6.7%,28.3% 5.9%,32.0% 6.6%,35.6% 7.5%,38.6% 7.5%,41.2% 6.0%,43.9% 3.4%,46.8% 1.0%)}
+.sw{clip-path:polygon(50.0% 0.0%,53.2% 0.8%,56.2% 2.9%,58.8% 5.9%,61.0% 8.9%,63.1% 11.5%,65.3% 13.0%,68.0% 13.5%,71.2% 13.2%,75.0% 12.6%,78.9% 12.3%,82.5% 12.9%,85.4% 14.6%,87.1% 17.5%,87.7% 21.1%,87.4% 25.0%,86.8% 28.7%,86.5% 32.0%,87.0% 34.7%,88.5% 36.9%,91.1% 39.0%,94.1% 41.2%,97.1% 43.8%,99.2% 46.8%,100.0% 50.0%,99.2% 53.2%,97.1% 56.2%,94.1% 58.8%,91.1% 61.0%,88.5% 63.1%,87.0% 65.3%,86.5% 68.0%,86.8% 71.2%,87.4% 75.0%,87.7% 78.9%,87.1% 82.5%,85.4% 85.4%,82.5% 87.1%,78.9% 87.7%,75.0% 87.4%,71.2% 86.8%,68.0% 86.5%,65.3% 87.0%,63.1% 88.5%,61.0% 91.1%,58.8% 94.1%,56.2% 97.1%,53.2% 99.2%,50.0% 100.0%,46.8% 99.2%,43.8% 97.1%,41.2% 94.1%,39.0% 91.1%,36.9% 88.5%,34.7% 87.0%,32.0% 86.5%,28.8% 86.8%,25.0% 87.4%,21.1% 87.7%,17.5% 87.1%,14.6% 85.4%,12.9% 82.5%,12.3% 78.9%,12.6% 75.0%,13.2% 71.3%,13.5% 68.0%,13.0% 65.3%,11.5% 63.1%,8.9% 61.0%,5.9% 58.8%,2.9% 56.2%,0.8% 53.2%,0.0% 50.0%,0.8% 46.8%,2.9% 43.8%,5.9% 41.2%,8.9% 39.0%,11.5% 36.9%,13.0% 34.7%,13.5% 32.0%,13.2% 28.7%,12.6% 25.0%,12.3% 21.1%,12.9% 17.5%,14.6% 14.6%,17.5% 12.9%,21.1% 12.3%,25.0% 12.6%,28.7% 13.2%,32.0% 13.5%,34.7% 13.0%,36.9% 11.5%,39.0% 8.9%,41.2% 5.9%,43.8% 2.9%,46.8% 0.8%)}
+.sw[aria-pressed=true]{border:0;border-radius:0;transform:scale(1.15);clip-path:polygon(50.0% 0.0%,53.3% 0.4%,56.4% 1.6%,59.3% 3.4%,61.8% 5.8%,64.0% 8.6%,65.9% 11.7%,67.4% 14.8%,68.6% 17.7%,69.7% 20.5%,70.8% 22.9%,71.9% 25.0%,73.3% 26.7%,75.0% 28.1%,77.1% 29.2%,79.5% 30.3%,82.3% 31.4%,85.2% 32.6%,88.3% 34.1%,91.4% 36.0%,94.2% 38.2%,96.6% 40.7%,98.4% 43.6%,99.6% 46.7%,100.0% 50.0%,99.6% 53.3%,98.4% 56.4%,96.6% 59.3%,94.2% 61.8%,91.4% 64.0%,88.3% 65.9%,85.2% 67.4%,82.3% 68.6%,79.5% 69.7%,77.1% 70.8%,75.0% 71.9%,73.3% 73.3%,71.9% 75.0%,70.8% 77.1%,69.7% 79.5%,68.6% 82.3%,67.4% 85.2%,65.9% 88.3%,64.0% 91.4%,61.8% 94.2%,59.3% 96.6%,56.4% 98.4%,53.3% 99.6%,50.0% 100.0%,46.7% 99.6%,43.6% 98.4%,40.7% 96.6%,38.2% 94.2%,36.0% 91.4%,34.1% 88.3%,32.6% 85.2%,31.4% 82.3%,30.3% 79.5%,29.2% 77.1%,28.1% 75.0%,26.7% 73.3%,25.0% 71.9%,22.9% 70.8%,20.5% 69.7%,17.7% 68.6%,14.8% 67.4%,11.7% 65.9%,8.6% 64.0%,5.8% 61.8%,3.4% 59.3%,1.6% 56.4%,0.4% 53.3%,0.0% 50.0%,0.4% 46.7%,1.6% 43.6%,3.4% 40.7%,5.8% 38.2%,8.6% 36.0%,11.7% 34.1%,14.8% 32.6%,17.7% 31.4%,20.5% 30.3%,22.9% 29.2%,25.0% 28.1%,26.7% 26.7%,28.1% 25.0%,29.2% 22.9%,30.3% 20.5%,31.4% 17.7%,32.6% 14.8%,34.1% 11.7%,36.0% 8.6%,38.2% 5.8%,40.7% 3.4%,43.6% 1.6%,46.7% 0.4%)}
+header{border-radius:80px 24px}
+.ny{border-radius:48px 16px}
+.offer{border-radius:16px 48px}
+input,select{border-radius:28px 10px}
+.btn{border-radius:24px 10px}
+.btn:active{border-radius:8px}
+.photo{border-radius:56px 18px}
+dl div:nth-child(odd){border-radius:28px 8px}
+dl div:nth-child(even){border-radius:8px 28px}
+dialog{border-radius:48px 16px}
+/* one shape scale: containers 32px, inner tiles 20px, controls pill */
+header,.ny,dialog{border-radius:32px}
+.photo{border-radius:24px}
+dl div,dl div:nth-child(odd),dl div:nth-child(even){border-radius:20px}
+.offer,input,select,.btn,header .btn{border-radius:99px}
+.btn:active{border-radius:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#130f19">
+<link rel="apple-touch-icon" href="images/icon-192.png">
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -84,11 +117,11 @@ nav{background:hsl(var(--h) 20% 22%/.45);-webkit-backdrop-filter:blur(22px) satu
   <div>
     <img class="logo" src="images/logo.png" alt="شعار Dream Store">
     <h1>DREAM STORE</h1>
-    <p>لابتوبات للشغل والدراسة والجيمنج في شارع الهرم</p>
     <p><a class="btn" href="#products">شوف الأجهزة</a></p>
   </div>
 </header>
 
+<button class="btn" id="install" hidden style="display:block;margin:12px auto">📲 ثبّت التطبيق</button>
 <div class="tools" id="products">
   <input id="search" type="search" placeholder="ابحث: i7، RTX، Dell..." aria-label="ابحث في الأجهزة">
   <select id="sort" aria-label="ترتيب الأجهزة">
@@ -132,107 +165,4 @@ nav{background:hsl(var(--h) 20% 22%/.45);-webkit-backdrop-filter:blur(22px) satu
     <div class="body">
       <h2>Lenovo LoQ 83GX</h2>
       <dl>
-        <div><dt>المعالج</dt><dd>Core i5 الجيل 12</dd></div>
-        <div><dt>الرامات</dt><dd>8GB</dd></div>
-        <div><dt>الهارد</dt><dd>512GB SSD</dd></div>
-        <div><dt>الشاشة</dt><dd>15.6 بوصة</dd></div>
-      </dl>
-      <p class="extra">كارت شاشة Intel + Nvidia RTX 3050 6GB، وبطارية ممتازة.</p>
-      <div class="buy"><span class="price">42,000 جنيه</span></div>
-    </div>
-  </article>
-</main>
-<p id="empty" hidden>مفيش جهاز مطابق. جرّب كلمة تانية أو اسألنا على واتساب.</p>
-
-<section class="contact" id="contact">
-  <h2 style="text-align:center;direction:rtl">للحجز والاستفسار</h2>
-  <p>مول الأميرة، الدور الثاني، شارع العريش متفرع من شارع الهرم، الجيزة</p>
-  <a class="btn" href="https://wa.me/201149796854" target="_blank" rel="noopener">واتساب</a>
-  <a class="btn fb" href="https://www.facebook.com/profile.php?id=61595127050493" target="_blank" rel="noopener">فيسبوك</a>
-</section>
-<footer>© 2026 Dream Store</footer>
-</div>
-
-<nav aria-label="أقسام الموقع">
-  <button data-f="all" aria-pressed="true">الكل</button>
-  <button data-f="lenovo" aria-pressed="false">Lenovo</button>
-  <button data-f="dell" aria-pressed="false">Dell</button>
-  <button id="toContact">تواصل</button>
-</nav>
-<dialog id="zoom"><img alt=""></dialog>
-
-<script>
-const cards=[...document.querySelectorAll('article')];
-const tabs=document.querySelectorAll('[data-f]');
-let brand='all';
-
-cards.forEach(c=>{
-  const name=c.querySelector('h2').textContent;
-  const price=c.querySelector('.price').textContent;
-  const a=document.createElement('a');
-  a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='اطلب على واتساب';
-  a.href='https://wa.me/201149796854?text='+encodeURIComponent(`مرحباً، عايز أستفسر عن ${name} بسعر ${price}`);
-  c.querySelector('.buy').append(a);
-  c.querySelector('.photo').onclick=()=>{
-    const img=c.querySelector('img'),big=zoom.querySelector('img');
-    big.src=img.src;big.alt=img.alt;zoom.showModal();
-  };
-});
-zoom.onclick=()=>zoom.close();
-
-function update(){
-  const q=search.value.trim().toLowerCase();
-  const dir=+sort.value;
-  const list=dir?[...cards].sort((a,b)=>(a.dataset.price-b.dataset.price)*dir):cards;
-  list.forEach(c=>{
-    grid.append(c);
-    c.hidden=(brand!=='all'&&c.dataset.brand!==brand)||!c.textContent.toLowerCase().includes(q);
-  });
-  empty.hidden=cards.some(c=>!c.hidden);
-}
-search.oninput=sort.onchange=update;
-tabs.forEach(b=>b.onclick=()=>{
-  brand=b.dataset.f;
-  tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));
-  update();
-  products.scrollIntoView();
-});
-toContact.onclick=()=>contact.scrollIntoView();
-[...cards,...document.querySelectorAll('.contact')].forEach(c=>c.insertAdjacentHTML('beforeend','<svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="6,5 7.12,3.83 8.5,2.81 10.12,1.95 12,1.25 14.12,0.7 16.5,0.31 19.12,0.08 22,0 32,0 32.97,0.04 33.88,0.16 34.72,0.35 35.5,0.62 36.22,0.98 36.88,1.41 37.47,1.91 38,2.5 62,2.5 62.53,1.91 63.12,1.41 63.78,0.98 64.5,0.62 65.28,0.35 66.12,0.16 67.03,0.04 68,0 78,0 80.88,0.08 83.5,0.31 85.88,0.7 88,1.25 89.88,1.95 91.5,2.81 92.88,3.83 94,5 95.41,6.64 96.62,9.06 97.66,12.27 98.5,16.25 99.16,21.02 99.62,26.56 99.91,32.89 100,40 100,90 99.78,92.34 99.12,94.38 98.03,96.09 96.5,97.5 94.53,98.59 92.12,99.38 89.28,99.84 86,100 83.56,99.89 81.25,99.56 79.06,99.02 77,98.25 75.06,97.27 73.25,96.06 71.56,94.64 70,93 68.97,92.06 67.88,91.25 66.72,90.56 65.5,90 64.22,89.56 62.88,89.25 61.47,89.06 60,89 40,89 38.53,89.06 37.12,89.25 35.78,89.56 34.5,90 33.28,90.56 32.12,91.25 31.03,92.06 30,93 28.44,94.64 26.75,96.06 24.94,97.27 23,98.25 20.94,99.02 18.75,99.56 16.44,99.89 14,100 10.72,99.84 7.88,99.38 5.47,98.59 3.5,97.5 1.97,96.09 0.88,94.38 0.22,92.34 0,90 0,40 0.09,32.89 0.38,26.56 0.84,21.02 1.5,16.25 2.34,12.27 3.38,9.06 4.59,6.64 6,5" vector-effect="non-scaling-stroke"/></svg>'));
-const sky=document.getElementById('snow'),ctx=sky.getContext('2d');
-let flakes=[],last=0;
-function size(){
-  sky.width=innerWidth;sky.height=innerHeight;
-  flakes=Array.from({length:Math.max(40,Math.min(100,innerWidth/11|0))},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:i%8?1+Math.random()*2:7+Math.random()*3,v:35+Math.random()*50,o:Math.random()*7}));
-}
-function fall(t){
-  const dt=Math.min(.05,(t-last)/1000);last=t;
-  ctx.clearRect(0,0,sky.width,sky.height);
-  ctx.fillStyle='#fff';ctx.shadowColor='#7dd3fc';ctx.shadowBlur=6;
-  flakes.forEach(f=>{
-    f.y+=f.v*dt;
-    if(f.y>sky.height+15){f.y=-15;f.x=Math.random()*sky.width;}
-    const x=f.x+Math.sin(t/800+f.o)*18;
-    if(f.r>6){ctx.font=f.r*2+'px sans-serif';ctx.fillText('❄',x,f.y);}
-    else{ctx.beginPath();ctx.arc(x,f.y,f.r,0,7);ctx.fill();}
-  });
-  requestAnimationFrame(fall);
-}
-size();addEventListener('resize',size);requestAnimationFrame(fall);
-const bar=document.createElement('div');bar.className='colors';
-[['بنفسجي',265],['سماوي',190],['أخضر',135],['وردي',330]].forEach(([n,h],i)=>{
-  const b=document.createElement('button');b.className='sw';b.style.setProperty('--c',h);
-  b.setAttribute('aria-label','لون '+n);b.setAttribute('aria-pressed',!i);
-  b.onclick=()=>{document.documentElement.style.setProperty('--h',h);bar.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));};
-  bar.append(b);
-});
-document.querySelector('.tools').append(bar);
-addEventListener('pointerdown',e=>{
-  const t=e.target.closest('.btn,nav button');if(!t)return;
-  const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height),w=document.createElement('span');
-  w.className='ripple';w.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
-  t.append(w);setTimeout(()=>w.remove(),550);
-});
-</script>
-</body>
-</html>
+        <div><dt>المعالج</dt><dd>Core i5 ال
