@@ -102,6 +102,19 @@ header,.ny,dialog{border-radius:32px}
 dl div,dl div:nth-child(odd),dl div:nth-child(even){border-radius:20px}
 .offer,input,select,.btn,header .btn{border-radius:99px}
 .btn:active{border-radius:16px}
+nav{left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);gap:2px;padding:6px 8px;border-radius:28px}
+nav button,nav button[aria-pressed=true]{flex:none;min-width:64px;padding:2px 6px;gap:0;font-size:.72rem;white-space:nowrap}
+nav button::before{width:34px;height:34px;font-size:.9rem}
+body{padding-bottom:100px}
+nav{transform-origin:bottom center;transition:transform .5s cubic-bezier(.2,0,0,1)}
+nav.small{transform:scale(.72)}
+nav button{transition:color .4s}
+nav.small button{color:transparent}
+article,.contact{clip-path:none;border-radius:32px;border:1px solid #ffffff33;background:hsl(var(--h) 25% 30%/.28);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 14px 36px #0007}
+article{padding:12px 0 8px}
+.contact{padding:28px 20px}
+.edge,:is(article,.contact)::before,:is(article,.contact)::after{display:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 35%,hsl(var(--h) 90% 60%/.45),transparent 30%),radial-gradient(circle at 85% 70%,#00f0ff55,transparent 30%)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -271,8 +284,13 @@ let prompter;
 const installBtn=document.getElementById('install');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompter=e;installBtn.hidden=false;});
 installBtn.onclick=()=>{prompter.prompt();installBtn.hidden=true;};
+let lastY=scrollY;
+addEventListener('scroll',()=>{
+  const y=Math.max(0,scrollY);
+  if(Math.abs(y-lastY)<8)return;
+  document.querySelector('nav').classList.toggle('small',y>lastY&&y>60);
+  lastY=y;
+},{passive:true});
 </script>
 </body>
 </html>
-
-
